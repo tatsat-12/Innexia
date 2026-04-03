@@ -3,23 +3,24 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/react-tailwindcss-datepicker/dist/index.esm.js"
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
       },
       colors: {
         brand: {
-          900: '#1b2a4e', // Logo dark blue
-          800: '#233869', // Sidebar dark
-          blue: '#2c4b8b', 
-          accent: '#0d6efd', // Active/Select buttons
-          light: '#f4f6fb', // App background
-          border: '#e2e8f0', // Border color
-          danger: '#f4516c',
-          success: '#00c5dc', // From internal WO completed
-          warning: '#ffb822',
+          900: '#0f172a', // Slate 900
+          800: '#1e293b', // Slate 800
+          blue: '#4f46e5', // Indigo 600
+          accent: '#6366f1', // Indigo 500
+          light: '#f8fafc', // Slate 50
+          border: '#e2e8f0', // Slate 200
+          danger: '#ef4444', // Red 500
+          success: '#10b981', // Emerald 500
+          warning: '#f59e0b', // Amber 500
         }
       }
     },

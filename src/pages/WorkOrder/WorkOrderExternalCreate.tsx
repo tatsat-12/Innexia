@@ -1,127 +1,156 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Datepicker from "react-tailwindcss-datepicker";
 
 export default function WorkOrderExternalCreate() {
   const navigate = useNavigate();
+  const [woDate, setWoDate] = useState({
+    startDate: new Date(),
+    endDate: new Date()
+  });
+  const [dateRange, setDateRange] = useState({
+    startDate: new Date(),
+    endDate: new Date(new Date().setDate(new Date().getDate() + 7))
+  });
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 text-slate-500 mb-2">
-        <span className="hover:text-brand-blue cursor-pointer" onClick={() => navigate('/work-order')}>Work Order - External</span>
-        <span>&gt;</span>
-        <span className="font-bold text-slate-700">Maintain Work Order</span>
+    <div className="space-y-6">
+      <div className="flex items-center gap-2 text-slate-500 text-sm font-medium">
+        <span className="hover:text-brand-blue transition-colors cursor-pointer" onClick={() => navigate('/work-order')}>Work Order - External</span>
+        <span>/</span>
+        <span className="font-semibold text-slate-900">Maintain Work Order</span>
       </div>
 
-      <div className="bg-white rounded-md shadow-sm border border-gray-100 p-4 sm:p-6 lg:p-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6">
+      <div className="bg-white rounded-xl shadow-sm border border-brand-border p-6 sm:p-8 lg:p-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-8">
           
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 border-b border-white pb-1">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Work Order For</label>
-            <div className="w-full sm:w-2/3 flex flex-wrap gap-4">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="woForExt" className="w-4 h-4 text-brand-900 border-gray-300 focus:ring-brand-blue" defaultChecked />
-                <span className="text-sm text-slate-600">Room</span>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 border-b border-slate-50 pb-2">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Work Order For</label>
+            <div className="w-full sm:w-2/3 flex flex-wrap gap-6">
+              <label className="flex items-center gap-2 cursor-pointer group">
+                <input type="radio" name="woForExt" className="w-4 h-4 text-brand-blue border-slate-300 focus:ring-brand-blue" defaultChecked />
+                <span className="text-sm font-medium text-slate-700 group-hover:text-brand-blue transition-colors">Room</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="woForExt" className="w-4 h-4 text-brand-900 border-gray-300 focus:ring-brand-blue" />
-                <span className="text-sm text-slate-600">Location</span>
+              <label className="flex items-center gap-2 cursor-pointer group">
+                <input type="radio" name="woForExt" className="w-4 h-4 text-brand-blue border-slate-300 focus:ring-brand-blue" />
+                <span className="text-sm font-medium text-slate-700 group-hover:text-brand-blue transition-colors">Location</span>
               </label>
             </div>
           </div>
           <div className="hidden lg:block"></div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Work Order Date<span className="text-red-500">*</span></label>
-            <div className="w-full sm:w-2/3">
-              <input type="date" className="w-full border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-blue" defaultValue="2026-04-03" />
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Work Order Date<span className="text-brand-danger ml-1">*</span></label>
+            <div className="w-full sm:w-2/3 relative">
+              <Datepicker 
+                primaryColor={"indigo"}
+                useRange={false}
+                asSingle={true}
+                value={woDate} 
+                onChange={(v) => setWoDate(v as any)} 
+                inputClassName="w-full border border-brand-border rounded-lg px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue bg-slate-50 hover:bg-white transition-colors"
+                toggleClassName="absolute bg-brand-blue text-white rounded-r-lg right-0 h-full px-3 text-gray-400 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+              />
             </div>
           </div>
           
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Start-End Date</label>
-            <div className="w-full sm:w-2/3">
-              <input type="text" className="w-full border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-blue" defaultValue="04-03-2026 to 04-10-2026" />
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Start-End Date</label>
+            <div className="w-full sm:w-2/3 relative">
+               <Datepicker 
+                primaryColor={"indigo"}
+                value={dateRange} 
+                onChange={(v) => setDateRange(v as any)} 
+                inputClassName="w-full border border-brand-border rounded-lg px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue bg-slate-50 hover:bg-white transition-colors"
+                toggleClassName="absolute bg-brand-blue text-white rounded-r-lg right-0 h-full px-3 text-gray-400 focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+              />
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Floor</label>
-            <div className="w-full sm:w-2/3 flex">
-              <input type="text" className="flex-1 border border-slate-200 rounded-l px-3 py-2 text-sm focus:outline-none focus:border-brand-blue" />
-              <button className="bg-brand-900 text-white font-semibold text-xs px-3 rounded-r whitespace-nowrap">Select<br/>All</button>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Floor</label>
+            <div className="w-full sm:w-2/3 flex shadow-sm rounded-lg">
+              <input type="text" className="flex-1 border border-r-0 border-brand-border rounded-l-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue bg-slate-50 hover:bg-white transition-colors" />
+              <button className="bg-brand-800 hover:bg-brand-900 text-white font-semibold text-xs px-4 rounded-r-lg transition-colors whitespace-nowrap">Select<br/>All</button>
             </div>
           </div>
           
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Room Type</label>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Room Type</label>
             <div className="w-full sm:w-2/3">
-              <input type="text" className="w-full border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-blue" />
+              <input type="text" className="w-full border border-brand-border rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue bg-slate-50 hover:bg-white transition-colors shadow-sm" />
             </div>
           </div>
 
-          <div className="col-span-1 lg:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-x-12 mt-2">
+          <div className="col-span-1 lg:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-x-16 mt-2">
             <div className="hidden lg:block"></div> 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Rooms<span className="text-red-500">*</span></label>
-              <div className="w-full sm:w-2/3 flex">
-                <input type="text" className="flex-1 border border-slate-200 rounded-l px-3 py-2 text-sm focus:outline-none focus:border-brand-blue" />
-                <button className="bg-brand-900 text-white font-semibold text-xs px-3 rounded-r whitespace-nowrap">Select<br/>All</button>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+              <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Rooms<span className="text-brand-danger ml-1">*</span></label>
+              <div className="w-full sm:w-2/3 flex flex-col">
+                <div className="flex shadow-sm rounded-lg">
+                   <input type="text" className="flex-1 border border-r-0 border-brand-danger rounded-l-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-danger/20 focus:border-brand-danger bg-red-50 hover:bg-white transition-colors" />
+                   <button className="bg-brand-800 hover:bg-brand-900 text-white font-semibold text-xs px-4 rounded-r-lg transition-colors whitespace-nowrap">Select<br/>All</button>
+                </div>
+                <span className="text-xs font-semibold text-brand-danger mt-1.5 ml-1">Room is required</span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Vendor</label>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Vendor</label>
             <div className="w-full sm:w-2/3">
-              <select className="w-full border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-blue bg-white">
-                <option></option>
+              <select className="w-full border border-brand-border rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue bg-slate-50 hover:bg-white transition-colors text-slate-800 shadow-sm appearance-none cursor-pointer">
+                <option>Select</option>
               </select>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Reviewer</label>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Reviewer</label>
             <div className="w-full sm:w-2/3">
-              <select className="w-full border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-blue bg-white">
+              <select className="w-full border border-brand-border rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue bg-slate-50 hover:bg-white transition-colors text-slate-800 shadow-sm appearance-none cursor-pointer">
                 <option>Binita Solanki</option>
               </select>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-1/3 text-sm font-bold text-slate-700 sm:text-right">Reason<span className="text-red-500">*</span></label>
-            <div className="w-full sm:w-2/3">
-              <select className="w-full border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-blue bg-white">
-                <option></option>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <label className="w-full sm:w-1/3 text-sm font-semibold text-slate-700 sm:text-right">Reason<span className="text-brand-danger ml-1">*</span></label>
+            <div className="w-full sm:w-2/3 flex flex-col">
+              <select className="w-full border border-brand-danger rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-danger/20 focus:border-brand-danger bg-red-50 hover:bg-white transition-colors appearance-none cursor-pointer shadow-sm">
+                <option>Select</option>
               </select>
+              <span className="text-xs font-semibold text-brand-danger mt-1.5 ml-1">Reason is required</span>
             </div>
           </div>
 
-          <div className="col-span-1 lg:col-span-2 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 mt-4">
-            <label className="w-full sm:w-1/6 text-sm font-bold text-slate-700 sm:text-right pt-2 min-w-[120px]">Remark</label>
+          <div className="col-span-1 lg:col-span-2 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 pt-4 border-t border-slate-50">
+            <label className="w-full sm:w-1/6 text-sm font-semibold text-slate-700 sm:text-right pt-2 min-w-[120px]">Remark</label>
             <div className="flex-1 lg:max-w-5xl">
-              <textarea className="w-full border border-slate-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-blue min-h-[100px]"></textarea>
+               <textarea className="w-full border border-brand-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue bg-slate-50 hover:bg-white transition-colors shadow-sm min-h-[120px] resize-y" placeholder="Add any additional remarks..."></textarea>
             </div>
           </div>
 
         </div>
 
-        <div className="mt-8 pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex items-start gap-2">
-            <input type="checkbox" className="mt-1 w-5 h-5 rounded border-gray-300 text-brand-900 flex-shrink-0 focus:ring-brand-blue" />
-            <span className="text-sm font-medium text-slate-600 max-w-lg">
-              Selected rooms will be marked Out Of Order, upon creating this work order and selected vendor will be notified
+        <div className="mt-10 pt-6 border-t border-brand-border flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="flex items-start gap-3">
+            <div className="flex items-center h-5 mt-0.5">
+               <input type="checkbox" className="w-4 h-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue bg-slate-50" />
+            </div>
+            <span className="text-sm text-slate-600 max-w-lg leading-relaxed">
+              Selected rooms will be marked Out Of Order. Upon creating this work order, the selected vendor will be notified.
             </span>
           </div>
-          <div className="flex flex-wrap gap-2 w-full sm:w-auto justify-end">
-            <button className="flex items-center gap-2 bg-brand-900 hover:bg-brand-800 text-white px-4 py-2 rounded text-sm font-bold transition-colors">
+          <div className="flex flex-wrap gap-3 w-full sm:w-auto justify-end">
+            <button className="flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-accent text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-sm shadow-brand-blue/30 active:scale-95">
               + Create Work Order
             </button>
             <button 
               onClick={() => navigate('/work-order')}
-              className="flex items-center gap-2 bg-[#ff5b73] hover:bg-red-500 text-white px-4 py-2 rounded text-sm font-bold transition-colors"
+               className="flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 hover:text-brand-danger hover:border-brand-danger text-slate-600 px-6 py-2.5 rounded-lg text-sm font-semibold transition-all active:scale-95 shadow-sm"
             >
-              ✕ Cancel
+              Cancel
             </button>
           </div>
         </div>
