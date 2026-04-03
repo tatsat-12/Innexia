@@ -6,8 +6,8 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply font-sans tracking-wide bg-background text-foreground;
+  html, body {
+    @apply font-sans tracking-wide bg-background text-foreground overflow-x-hidden;
   }
   .theme {
     --font-heading: var(--font-sans);
@@ -81,7 +81,7 @@
     --sidebar-ring: oklch(0.556 0 0);
   }
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     @apply font-sans;

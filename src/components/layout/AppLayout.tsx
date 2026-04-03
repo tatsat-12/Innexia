@@ -17,7 +17,11 @@ export default function AppLayout() {
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-brand-light">
+    <div className="flex h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-50 via-[#f8fafc] to-violet-50 relative isolate">
+      {/* Specific Light Purplish iOS Background Mesh */}
+      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-violet-300/40 rounded-full blur-[120px] pointer-events-none -z-10 mix-blend-multiply" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[60%] bg-fuchsia-300/30 rounded-full blur-[120px] pointer-events-none -z-10 mix-blend-multiply" />
+
       <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
       
       {/* Overlay for mobile responsive sidebar */}
@@ -28,7 +32,7 @@ export default function AppLayout() {
         />
       )}
 
-      <div className="flex flex-col flex-1 overflow-hidden w-full transition-all">
+      <div className="flex flex-col flex-1 overflow-hidden w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
         <Topbar toggleSidebar={toggleSidebar} />
         
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">

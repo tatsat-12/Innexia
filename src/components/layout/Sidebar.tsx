@@ -1,15 +1,15 @@
 import React from 'react';
-import { 
-  Building2, 
-  LayoutDashboard, 
-  Home, 
-  Wind, 
-  ClipboardList, 
-  FolderDown, 
-  CalendarClock, 
-  TrendingUp, 
-  FileSignature, 
-  FileBox 
+import {
+  Building2,
+  LayoutDashboard,
+  Home,
+  Wind,
+  ClipboardList,
+  FolderDown,
+  CalendarClock,
+  TrendingUp,
+  FileSignature,
+  FileBox
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -34,28 +34,25 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
   ];
 
   return (
-    <aside 
-      className={`fixed inset-y-0 left-0 bg-brand-900 border-r border-slate-800 shadow-xl shadow-slate-900/20 z-50 transition-all duration-300 ease-in-out md:relative flex-shrink-0 flex flex-col ${
-        isOpen ? 'w-[260px] translate-x-0' : 'w-[260px] -translate-x-full md:translate-x-0 md:-ml-[260px]'
-      }`}
+    <aside
+      className={`fixed inset-y-0 left-0 bg-white/40 backdrop-blur-[40px] backdrop-saturate-[2] border-r-[1.5px] border-white/80 shadow-[10px_0_40px_rgba(139,92,246,0.08)] z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:relative flex-shrink-0 flex flex-col ${isOpen ? 'w-[260px] translate-x-0' : 'w-[260px] -translate-x-full md:translate-x-0 md:-ml-[260px]'
+        }`}
     >
       {/* Sidebar Header / Logo */}
-      <div className="flex items-center justify-center p-6 border-b border-white/10 flex-col relative overflow-hidden">
-        {/* Subtle glow effect */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-brand-accent/20 rounded-full blur-[40px] pointer-events-none"></div>
-
-        <div className="flex flex-col items-center justify-center mb-6 h-[50px] relative z-10 w-full bg-white rounded flex p-2">
-          {/* Keep original logo file but handle contrast with white box since we went dark theme */}
-          <img src="/inn-login.png" alt="Innexia Logo" className={`object-contain transition-all duration-300 ${isOpen ? 'h-full opacity-100' : 'h-8 opacity-0 hidden'}`} />
+      <div className="flex flex-col w-full relative z-10 px-7 pb-4">
+        {/* Crisp High-Res Logo */}
+        <div className="flex justify-center  w-full transition-all">
+          <img
+            src="/inn-login.png"
+            alt="Innexia Logo"
+            className={`object-contain transition-all duration-300 ${isOpen ? 'w-[180px] h-auto opacity-100' : 'w-8 h-8 opacity-0 hidden'}`}
+          />
         </div>
-        <div className="w-full text-left self-start pt-2 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-brand-800 border border-white/10 flex items-center justify-center font-bold text-white shadow-inner">
-            DP
-          </div>
-          <div>
-            <p className="text-sm font-bold text-white tracking-wide">Divyesh Patel</p>
-            <p className="text-xs text-brand-accent font-semibold tracking-wider">ADMIN</p>
-          </div>
+
+        {/* User Info (restoring original stacked text block natively) */}
+        <div className="w-full text-left self-start flex flex-col mb-2">
+          <p className="text-[16px] font-bold text-slate-400 tracking-wide">Divyesh Patel</p>
+          <p className="text-[14px] text-slate-500 font-semibold tracking-wide">Admin</p>
         </div>
       </div>
 
@@ -70,18 +67,17 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
               onClick={() => {
                 if (window.innerWidth < 768) setIsOpen(false);
               }}
-              className={`flex items-center justify-between px-3.5 py-3 rounded-xl transition-all group ${
-                isActive 
-                  ? 'bg-brand-blue/20 text-brand-blue border border-brand-accent/20' 
-                  : 'text-slate-400 hover:bg-slate-800/60 hover:text-white border border-transparent'
-              }`}
+              className={`flex items-center justify-between px-3.5 py-3 rounded-xl transition-all duration-300 group ${isActive
+                ? 'bg-white/60 text-violet-700 border border-white/80 shadow-[inset_0_2px_10px_rgba(255,255,255,0.7),0_4px_15px_rgba(139,92,246,0.06)] font-semibold'
+                : 'text-slate-500 hover:bg-white/50 hover:text-violet-800 border border-transparent transition-all'
+                }`}
             >
               <div className="flex items-center gap-3.5">
-                <item.icon size={18} className={`${isActive ? 'text-brand-accent' : 'text-slate-500 group-hover:text-slate-300'} transition-colors`} />
+                <item.icon size={18} className={`${isActive ? 'text-violet-700' : 'text-slate-400 group-hover:text-violet-600'} transition-colors`} />
                 <span className={`text-sm tracking-wide ${isActive ? 'font-bold' : 'font-medium'}`}>{item.name}</span>
               </div>
               {item.hasDropdown && (
-                <svg className={`w-4 h-4 transition-colors ${isActive ? 'text-brand-accent' : 'text-slate-600 group-hover:text-slate-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className={`w-4 h-4 transition-colors ${isActive ? 'text-violet-700' : 'text-slate-400 group-hover:text-slate-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                 </svg>
               )}

@@ -2,9 +2,20 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, CornerUpLeft, Search, Plus } from 'lucide-react';
 
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+
 export default function WorkOrderList() {
   const [activeTab, setActiveTab] = useState<'open' | 'completed'>('open');
-  const [searchFocused, setSearchFocused] = useState(false);
   const navigate = useNavigate();
 
   return (
@@ -12,41 +23,41 @@ export default function WorkOrderList() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Work Orders</h1>
-          <p className="text-sm text-slate-500 mt-1">Manage and track all facility maintenance requests</p>
+          <p className="text-sm text-muted-foreground mt-1">Manage and track all facility maintenance requests</p>
         </div>
-        <div className="flex flex-wrap gap-3 mt-2 sm:mt-0">
-          <button 
+        <div className="flex flex-wrap gap-2 mt-2 sm:mt-0">
+          <Button 
             onClick={() => navigate('/work-order/create-internal')}
-            className="flex items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-sm active:scale-95"
+            variant="outline"
           >
-            <Plus size={16} /> Internal
-          </button>
-          <button 
+            <Plus className="mr-2 h-4 w-4" /> Create Internal Work Order
+          </Button>
+          <Button 
             onClick={() => navigate('/work-order/create-external')}
-            className="flex items-center gap-2 bg-brand-blue hover:bg-brand-accent text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-sm shadow-brand-blue/30 active:scale-95"
+            className="bg-brand-blue hover:bg-brand-accent text-white"
           >
-            <Plus size={16} /> External
-          </button>
+            <Plus className="mr-2 h-4 w-4" /> Create External Work Order
+          </Button>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-brand-border overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
         
         {/* Toolbar */}
-        <div className="p-4 border-b border-brand-border bg-slate-50/50 flex flex-col sm:flex-row gap-4 items-center justify-between">
-          <div className="flex rounded-lg overflow-hidden bg-white border border-slate-200 p-1 shadow-sm w-full sm:w-auto">
+        <div className="p-4 border-b bg-slate-50/50 flex flex-col sm:flex-row gap-4 items-center justify-between">
+          <div className="flex rounded-md bg-muted p-1">
             <button 
               onClick={() => setActiveTab('open')}
-              className={`px-6 py-2 text-sm font-bold rounded-md transition-all ${
-                activeTab === 'open' ? 'bg-white shadow-sm text-brand-blue ring-1 ring-slate-100' : 'text-slate-500 hover:text-slate-700'
+              className={`px-6 py-1.5 text-sm font-medium rounded-sm transition-all ${
+                activeTab === 'open' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:bg-background/50'
               }`}
             >
               Open
             </button>
             <button 
               onClick={() => setActiveTab('completed')}
-               className={`px-6 py-2 text-sm font-bold rounded-md transition-all ${
-                activeTab === 'completed' ? 'bg-white shadow-sm text-brand-blue ring-1 ring-slate-100' : 'text-slate-500 hover:text-slate-700'
+              className={`px-6 py-1.5 text-sm font-medium rounded-sm transition-all ${
+                activeTab === 'completed' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:bg-background/50'
               }`}
             >
               Completed
@@ -54,72 +65,72 @@ export default function WorkOrderList() {
           </div>
           
           <div className="w-full sm:w-72 relative">
-             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-               <Search size={16} className={`${searchFocused ? 'text-brand-blue' : 'text-slate-400'} transition-colors`} />
+             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
+               <Search className="h-4 w-4" />
              </div>
-             <input 
+             <Input 
                type="text" 
                placeholder="Search work orders..." 
-               onFocus={() => setSearchFocused(true)}
-               onBlur={() => setSearchFocused(false)}
-               className="w-full border border-slate-200 rounded-lg pl-9 pr-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all shadow-sm"
+               className="pl-9 bg-background"
              />
           </div>
         </div>
 
         {/* Table Head */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left whitespace-nowrap">
-            <thead className="text-slate-500 bg-slate-50/80 font-semibold border-b border-brand-border">
-              <tr>
-                {activeTab === 'open' && <th className="px-5 py-4 w-12"><input type="checkbox" className="w-4 h-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue bg-white" /></th>}
-                <th className="px-5 py-4">{activeTab === 'completed' ? 'Room No' : 'Work Order Date'}</th>
-                {activeTab === 'open' && <th className="px-5 py-4">Room No</th>}
-                <th className="px-5 py-4">Start Date</th>
-                <th className="px-5 py-4">End Date</th>
-                {activeTab === 'completed' && <th className="px-5 py-4">Completed Date</th>}
-                <th className="px-5 py-4">Reason</th>
-                <th className="px-5 py-4">Reviewer</th>
-                <th className="px-5 py-4">Assigned To</th>
-                {activeTab === 'completed' && <th className="px-5 py-4">Remark</th>}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
+        <div className="w-full overflow-auto">
+          <Table>
+            <TableHeader className="bg-slate-50/80">
+              <TableRow>
+                {activeTab === 'open' && (
+                  <TableHead className="w-12 text-center align-middle relative">
+                     <Checkbox className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                  </TableHead>
+                )}
+                <TableHead>{activeTab === 'completed' ? 'Room No' : 'Work Order Date'}</TableHead>
+                {activeTab === 'open' && <TableHead>Room No</TableHead>}
+                <TableHead>Start Date</TableHead>
+                <TableHead>End Date</TableHead>
+                {activeTab === 'completed' && <TableHead>Completed Date</TableHead>}
+                <TableHead>Reason</TableHead>
+                <TableHead>Reviewer</TableHead>
+                <TableHead>Assigned To</TableHead>
+                {activeTab === 'completed' && <TableHead>Remark</TableHead>}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {/* Empty State */}
-              <tr>
-                <td colSpan={10} className="px-6 py-24 text-center">
-                  <div className="flex flex-col items-center justify-center">
-                    <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4 text-slate-400">
-                      <Search size={28} />
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-800 mb-1">No Work Orders Found</h3>
-                    <p className="text-slate-500 max-w-sm">There are currently no records matching your selected tab and search criteria.</p>
+              <TableRow>
+                <TableCell colSpan={10} className="h-48 text-center">
+                  <div className="flex flex-col items-center justify-center text-muted-foreground">
+                    <Search className="h-8 w-8 mb-4 opacity-50" />
+                    <p className="text-lg font-medium text-foreground mb-1">No Work Orders Found</p>
+                    <p className="text-sm">There are currently no records matching your selected tab and search criteria.</p>
                   </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
 
         {/* Footer actions */}
-        <div className="p-4 bg-slate-50/50 border-t border-brand-border flex flex-wrap justify-end gap-3">
+        <div className="p-4 bg-slate-50/50 border-t flex flex-wrap justify-end gap-2">
            {activeTab === 'open' ? (
              <>
-              <button className="flex items-center gap-2 bg-brand-success hover:bg-[#0ea5e9] text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-sm active:scale-95">
-                <Check size={16} /> Complete Order
-              </button>
-              <button className="flex items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-brand-warning px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-sm active:scale-95">
-                <CornerUpLeft size={16} /> Return To Housekeeping
-              </button>
+              <Button className="bg-emerald-500 hover:bg-emerald-600">
+                <Check className="mr-2 h-4 w-4" /> Complete Order
+              </Button>
+              <Button variant="outline" className="text-slate-700 hover:text-amber-500">
+                <CornerUpLeft className="mr-2 h-4 w-4" /> Return To Housekeeping
+              </Button>
              </>
            ) : (
              <>
-              <button className="flex items-center gap-2 bg-brand-danger hover:bg-red-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-sm active:scale-95">
-                <Check size={16} /> Re-open Order
-              </button>
-              <button className="flex items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-brand-warning px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-sm active:scale-95">
-                <CornerUpLeft size={16} /> Return To Housekeeping
-              </button>
+              <Button variant="destructive">
+                <Check className="mr-2 h-4 w-4" /> Re-open Order
+              </Button>
+              <Button variant="outline" className="text-slate-700 hover:text-amber-500">
+                <CornerUpLeft className="mr-2 h-4 w-4" /> Return To Housekeeping
+              </Button>
              </>
            )}
         </div>
